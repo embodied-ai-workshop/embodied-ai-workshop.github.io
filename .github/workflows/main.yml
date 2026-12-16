@@ -12,6 +12,10 @@ jobs:
       NODE_OPTIONS: --max-old-space-size=12000
     steps:
       - uses: actions/checkout@v1
+      # Keep in step with build-check.yml; ubuntu-latest's default Node changes without notice.
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
       - uses: enriikke/gatsby-gh-pages-action@v2
         with:
           access-token: ${{ secrets.PUSH_GATSBY }}
